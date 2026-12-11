@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>街区三维模型</title>
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>街区三维模型</title><script>if(!location.hash||location.hash==='#overview')document.documentElement.classList.add('wide-map');</script>
 <style>
 :root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#193737;background:#f4f2e9}*{box-sizing:border-box}body{margin:0}main{max-width:1700px;margin:auto;padding:20px clamp(14px,3vw,50px) 18px}header,.tools,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}h1{font-family:"Microsoft YaHei",sans-serif;font-size:clamp(22px,3vw,39px);margin:0;letter-spacing:-.04em}header{margin-bottom:15px}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #c15635;outline-offset:3px}.quiet,.dialogclose{border:1px solid #b6beb1;background:transparent;border-radius:25px;color:#234a49;padding:8px 17px}.stage{position:relative;height:clamp(370px,69vh,880px);background:linear-gradient(#a6bdc9,#f0ecda);overflow:hidden;border:1px solid #a8b8b0;border-radius:12px}canvas,#fallback,#tags{position:absolute;width:100%;height:100%;inset:0}canvas{touch-action:none;display:block;cursor:grab}canvas:active{cursor:grabbing}#fallback{object-fit:contain;background:#c2d0cf;display:none}#tags{pointer-events:none}.maplabel{color:white;position:absolute;white-space:nowrap;border-radius:5px;background:var(--c);padding:5px 9px;font-size:13px;font-weight:650;box-shadow:0 1px 5px #20333543}.maplabel:before{content:'';position:absolute;background:var(--c);height:2px;width:var(--stem);left:var(--sleft);top:var(--stop);transform-origin:0 50%;transform:rotate(var(--sa))}.pin{position:absolute;width:8px;height:8px;background:var(--c);border-radius:50%;border:1.5px solid #fff;transform:translate(-50%,-50%)}.credit{position:absolute;bottom:8px;right:10px;background:#f5f1e6e8;padding:4px 7px;border-radius:4px;font-size:11px;color:#374a48}.zoom{position:absolute;bottom:14px;left:14px;display:flex;gap:1px;border-radius:7px;overflow:hidden}.zoom button{border:0;background:#f6f5ecef;color:#214347;font-size:21px;width:38px;height:35px}.tools{align-items:stretch;margin:12px 0;flex-wrap:wrap}.tabs{display:flex;flex-wrap:wrap;gap:5px}.tabs button{border:1px solid #bec6ba;padding:8px 13px;background:none;color:#2e4849;border-radius:7px;font-size:14px}.tabs button[aria-pressed=true]{background:#234846;color:#fff;border-color:#234846}.check{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:14px}.check label{cursor:pointer}input{accent-color:#2d5d58}.foot{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;color:#4a605b;font-size:13px;line-height:1.65;border-top:1px solid #c5cabc;padding-top:10px}.foot strong{font-weight:650;color:#243f3f}.foot span:last-child{margin-left:auto}.flowkey{display:none;position:absolute;top:12px;left:12px;background:#fff9eeef;border-radius:6px;padding:7px 10px;color:#364c48;font-size:12px}.flowkey b{color:#b44b28}.flowkey i{font-style:normal;color:#25687e}dialog{color:#243d3c;background:#f6f4ed;border:1px solid #b7c1b4;border-radius:12px;max-width:900px;width:92vw;padding:18px;max-height:90vh}dialog::backdrop{background:#14262599}dialog img{max-width:100%;max-height:58vh;object-fit:contain;display:block;margin:12px auto}dialog h2{margin:0;font-size:21px}dialog p{line-height:1.7;font-size:14px;margin:7px 0}#status{color:#994723;font-size:13px}.mNote{color:#4d635e}
 @media(max-width:650px){main{padding:12px 9px}.stage{height:54vh;min-height:320px}.tabs button{font-size:12px;padding:7px 8px}.quiet{font-size:12px;padding:6px 10px}.check{font-size:13px}.maplabel{font-size:11px}.foot span:last-child{margin-left:0}}
@@ -42,8 +42,49 @@
 #stillDialog{width:min(1340px,96vw);max-width:1340px}#stillDialog .switcher{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 6px}#stillDialog .switcher button{border:1px solid #abbaae;border-radius:6px;background:transparent;padding:6px 12px;color:#294a47}#stillDialog .switcher [aria-pressed="true"]{background:#234943;color:white}#stillDialog img{width:100%;height:auto;max-height:59vh;object-fit:contain;margin:0;background:#e8e9e0}#stillDialog .detailActions{display:flex;align-items:center;gap:16px}#stillDialog .detailActions a{color:#26584d}#stillOpen{background:#234943;color:#fff}
 .stage.streetView{background:linear-gradient(#b7cddd 0%,#dce4e8 44%,#e0e4de 100%)}#streetCompareLink{color:#275f54;background:none;border:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px}.tabs button[data-street]{border-color:#849e91}
 #streetDialog{width:min(1080px,96vw);max-width:1080px}#streetDialog .switcher{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#streetDialog [aria-pressed=true]{background:#234846;color:white}.streetSplit{--cut:50%;position:relative;aspect-ratio:16/9;background:#b4c2c5;overflow:hidden}.streetSplit img{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;max-height:none;border-radius:0}.streetSplit .historical{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}.streetSplit:after{content:'';position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:white;box-shadow:0 0 5px #234}.streetSplit span{position:absolute;bottom:9px;color:white;background:#173836d9;border-radius:4px;padding:4px 8px;font-size:13px}.streetSplit span:first-of-type{left:9px}.streetSplit span:last-of-type{right:9px}.streetSlider{display:flex;align-items:center;gap:12px;margin:8px 0}.streetSlider input{flex:1;min-width:60px;accent-color:#285b4f}.streetActions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.streetActions a{color:#275f54}
+#mapLayout {
+  position:absolute; z-index:3; top:10px; right:10px;
+  border:1px solid #b2bfb5; border-radius:7px; padding:7px 13px;
+  background:#faf9f1f2; color:#234641; font-size:13px; font-weight:600;
+  touch-action:manipulation;
+}
+#mapLayout:focus-visible {outline:3px solid #bd643e}
+#sceneLoad {
+  position:absolute; z-index:2; left:50%; top:50%; transform:translate(-50%,-50%);
+  border-radius:6px; padding:7px 12px; background:#f7f7edeb; color:#294741;
+  font-size:14px; pointer-events:none;
+}
+html.wide-map, html.wide-map body {margin:0; overflow:hidden; overscroll-behavior:none}
+.wide-map main {padding:0; margin:0; max-width:none}
+.wide-map main > :not(#overviewFigure):not(dialog), .wide-map #overviewDetails {display:none!important}
+.wide-map #overviewFigure {
+  position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh;
+  overflow:hidden; background:#acc1c8;
+  --map-top:env(safe-area-inset-top,0px); --map-right:env(safe-area-inset-right,0px);
+  --map-bottom:env(safe-area-inset-bottom,0px); --map-left:env(safe-area-inset-left,0px);
+}
+.wide-map #overviewFigure #stage {
+  width:100%; height:100%; min-height:0; max-height:none; border:0; border-radius:0;
+  touch-action:none; overscroll-behavior:none; user-select:none; -webkit-user-select:none;
+}
+.wide-map #mapLayout {top:calc(9px + var(--map-top)); right:calc(10px + var(--map-right)); min-height:36px}
+.wide-map #flowkey {top:calc(9px + var(--map-top)); left:calc(10px + var(--map-left))}
+.wide-map #stage .zoom {
+  display:flex!important; left:calc(12px + var(--map-left)); bottom:calc(10px + var(--map-bottom)); z-index:2;
+}
+.wide-map #stage .zoom button {width:44px; height:44px; touch-action:manipulation}
+.wide-map #stage .credit {right:calc(10px + var(--map-right)); bottom:calc(10px + var(--map-bottom)); pointer-events:none}
+@media (orientation:portrait) {
+  .wide-map #overviewFigure {
+    left:100vw; width:100vh; width:100dvh; height:100vw;
+    transform-origin:top left; transform:rotate(90deg);
+    --map-top:env(safe-area-inset-right,0px); --map-right:env(safe-area-inset-bottom,0px);
+    --map-bottom:env(safe-area-inset-left,0px); --map-left:env(safe-area-inset-top,0px);
+  }
+}
+
 </style><main><header><h1>亚太路 · 坡地街区</h1><div class="actions"><button id="stillOpen" class="quiet">实景细节对照</button><button id="gateSourcesOpen" class="quiet" aria-controls="gatePanel" aria-pressed="false">三园门客流</button><a class="quiet motionLink" href="./routes.html">动态路线图 ↗</a><button class="quiet" id="filmOpen">早期路线短片</button><button class="quiet" id="walkProof" aria-pressed="false">全部路线总览</button><button class="quiet" id="markProof">红框逐处核对</button><button class="quiet" id="slopeProof">道路纵坡</button><button class="quiet" id="roofProof">卫星屋顶对照</button><button class="quiet" id="evidence">定位依据</button></div></header>
-<section id="overviewFigure" aria-label="亚太路三维街区与客流"><div class="stage" id="stage"><canvas id="cv" aria-label="可旋转的三维街区"></canvas><img id="fallback" alt="所选视角的模型渲染"><svg id="spotFocus" aria-hidden="true"></svg><div id="tags"></div><svg id="pedLayer" role="img" aria-label="沿地势投影的推测人流线路"></svg><div class="flowkey" id="flowkey">人流推测</div><div class="zoom"><button id="in" aria-label="拉近">＋</button><button id="out" aria-label="拉远">−</button><button id="reset" aria-label="复位当前视角">↺</button></div><div class="credit">卫星 © 百度地图 · 高程 Copernicus GLO-30</div></div>
+<section id="overviewFigure" aria-label="亚太路三维街区与客流"><div class="stage" id="stage"><button id="mapLayout" type="button">完整页面</button><span id="sceneLoad" role="status">正在载入三维街区…</span><canvas id="cv" aria-label="可旋转的三维街区"></canvas><img id="fallback" alt="所选视角的模型渲染"><svg id="spotFocus" aria-hidden="true"></svg><div id="tags"></div><svg id="pedLayer" role="img" aria-label="沿地势投影的推测人流线路"></svg><div class="flowkey" id="flowkey">人流推测</div><div class="zoom"><button id="in" aria-label="拉近">＋</button><button id="out" aria-label="拉远">−</button><button id="reset" aria-label="复位当前视角">↺</button></div><div class="credit">卫星 © 百度地图 · 高程 Copernicus GLO-30</div></div>
 <div id="overviewDetails" hidden>
   <div class="overviewSource"><span><strong>图外轨道来向</strong>　园西 · 铜元局　／　园南 · 工贸　／　园东北 · 后堡</span><span>会展中心①②各有一处对侧站台在底图东缘以外。</span><a href="./overview.png" target="_blank" rel="noopener">打开总览大图 ↗</a></div>
   <div class="overviewStreet">
@@ -141,7 +182,7 @@ for(const m of meshes){if(m.l===1&&!el('park').checked||m.l===2&&(!el('walk').ch
 function zoom(v){rad=Math.max(6,Math.min(1130,rad*v));draw()}
 el('in').onclick=()=>zoom(.82);el('out').onclick=()=>zoom(1.22);el('reset').onclick=()=>reset(k);
 for(const id of ['marked','ad','park','showtags'])el(id).onchange=()=>{if(staticMode){reset(k);return}el('flowkey').style.display=el('walk').checked?'block':'none';draw()};
-cv.oncontextmenu=e=>e.preventDefault();cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(Math.sign(e.deltaY)*.10))};const touches=new Map();cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY])};cv.onpointermove=e=>{if(!touches.has(e.pointerId))return;const old=touches.get(e.pointerId),now=[e.clientX,e.clientY],dx=now[0]-old[0],dy=now[1]-old[1];if(touches.size===2){const q=[...touches].find(a=>a[0]!==e.pointerId)[1];zoom(Math.max(2,Math.hypot(old[0]-q[0],old[1]-q[1]))/Math.max(2,Math.hypot(now[0]-q[0],now[1]-q[1])))}else if(e.buttons===2||e.shiftKey){const b=basis(),s=rad*.0016;t=t.map((v,i)=>v-dx*s*b.r[i]+dy*s*b.u[i])}else{az-=dx*.006;elv=Math.max(-.68,Math.min(1.52,elv+dy*.0045))}touches.set(e.pointerId,now);draw()};cv.onpointerup=cv.onpointercancel=e=>touches.delete(e.pointerId);
+
 function highlightMark(b,w,h){
  const svg=el('spotFocus');if(!svg)return;svg.replaceChildren();
  if(!selectedMark||!el('marked').checked||!selectedMark.outline)return;
@@ -491,6 +532,11 @@ function drawPedestrians(b,w,h){
 function drawWalkLabels(project,w,h,names){
   if(!el('showtags').checked&&!staticMode)return;
   const taken=[{x:0,y:0,w:Math.min(213,w*.55),h:40}];
+  if(document.documentElement.classList.contains('wide-map')){
+    for(const control of [el('mapLayout'),el('in').parentElement,stage.querySelector('.credit')]){
+      taken.push({x:control.offsetLeft-2,y:control.offsetTop-2,w:control.offsetWidth+4,h:control.offsetHeight+4});
+    }
+  }
   for(const [key,text,color,sx,sy,point] of names){
     const v=point||network.pins[key],p=project(v,v[3]);
     if(!p||p[0]<3||p[0]>w-3||p[1]<4||p[1]>h-6)continue;
@@ -737,7 +783,117 @@ if (data.streetPhotos && el('streetDialog')) {
         el('tabs').children[viewIds[side]].click();
     };
 }
-reset(streetIndex<0?0:streetIndex);new ResizeObserver(()=>isOverview()&&!walkState.map&&!staticMode?frameFlow():draw()).observe(stage);init().catch(error=>{console.error(String(error));staticMode=true;el('orbitStill').hidden=true;el('fallback').style.display='block';cv.style.display='none';el('tags').replaceChildren();document.querySelector('.zoom').style.display='none';['marked','terrain','park','showtags'].forEach(x=>el(x).parentElement.hidden=true);el('instruction').textContent='当前设备使用静态渲染，可切换街景与鸟瞰视角';reset(k);if(el('walk').checked){syncWalking();frameFlow()}});
+reset(streetIndex<0?0:streetIndex);let keepWideCamera=false;new ResizeObserver(()=>isOverview()&&!walkState.map&&!staticMode&&!keepWideCamera?frameFlow():draw()).observe(stage);init().finally(()=>el('sceneLoad').remove()).catch(error=>{console.error(String(error));staticMode=true;el('orbitStill').hidden=true;el('fallback').style.display='block';cv.style.display='none';el('tags').replaceChildren();document.querySelector('.zoom').style.display='none';['marked','terrain','park','showtags'].forEach(x=>el(x).parentElement.hidden=true);el('instruction').textContent='当前设备使用静态渲染，可切换街景与鸟瞰视角';reset(k);if(el('walk').checked){syncWalking();frameFlow()}});
 if(!location.hash||location.hash==='#overview')enterOverview();if(location.hash==='#flow')enterWalking();if(location.hash==='#gate-sources')enterGateSources(arrivalParams.get('gate'));if(location.hash==='#grade')reset(4);if(location.hash==='#details')reset(6);
+</script><script>
+// Camera gestures use the map's own pixel axes, including when the map is sideways.
+(() => {
+  const root = document.documentElement;
+  const portrait = matchMedia('(orientation:portrait)');
+  const toggle = el('mapLayout');
+  const fingers = new Map();
+  const wide = () => root.classList.contains('wide-map');
+  const flat = () => staticMode && wide();
+  let scale = 1, offsetX = 0, offsetY = 0;
+
+  function mapPoint(event) {
+    const rect = stage.getBoundingClientRect();
+    return wide() && portrait.matches
+      ? [event.clientY - rect.top, rect.right - event.clientX]
+      : [event.clientX - rect.left, event.clientY - rect.top];
+  }
+  function renderFlat() {
+    pedRoot.style.transformOrigin = '0 0';
+    pedRoot.style.transform = 'translate('+offsetX+'px,'+offsetY+'px) scale('+scale+')';
+  }
+  function flatGesture(factor, p, q) {
+    const next = Math.min(8, Math.max(.75, scale/factor));
+    const ratio = next/scale;
+    offsetX = q[0] - (p[0]-offsetX)*ratio;
+    offsetY = q[1] - (p[1]-offsetY)*ratio;
+    scale = next;
+    renderFlat();
+  }
+  function cameraGesture(factor,p,q) {
+    if (flat()) {flatGesture(factor,p,q); return}
+    keepWideCamera=wide();
+    const view=basis(), halfHeight=stage.clientHeight/2;
+    const next=Math.min(1130, Math.max(6,rad*factor));
+    // Keep the point on the plane through the camera target under the midpoint.
+    const side=((p[0]-stage.clientWidth/2)*rad-(q[0]-stage.clientWidth/2)*next)*view.d/halfHeight;
+    const up=((halfHeight-p[1])*rad-(halfHeight-q[1])*next)*view.d/halfHeight;
+    t=t.map((value,i)=>value+side*view.r[i]+up*view.u[i]);
+    rad=next; draw();
+  }
+  function usable(event) {
+    return !event.target.closest('button,a,input,select') && (flat() || (!staticMode && !(el('walk').checked && walkState.map)));
+  }
+  stage.addEventListener('pointerdown', event => {
+    if(!usable(event) || fingers.size>=2 || event.button===1)return;
+    stage.setPointerCapture(event.pointerId);
+    fingers.set(event.pointerId,mapPoint(event));
+  });
+  stage.addEventListener('pointermove', event => {
+    const prev=fingers.get(event.pointerId);
+    if(!prev)return;
+    const next=mapPoint(event);
+    if(fingers.size===2) {
+      const other=[...fingers].find(([id])=>id!==event.pointerId)[1];
+      const distance=p=>Math.max(2,Math.hypot(p[0]-other[0],p[1]-other[1]));
+      const midpoint=p=>[(p[0]+other[0])/2,(p[1]+other[1])/2];
+      cameraGesture(distance(prev)/distance(next),midpoint(prev),midpoint(next));
+    } else if(flat() || (event.buttons&2) || event.shiftKey) {
+      cameraGesture(1,prev,next);
+    } else {
+      keepWideCamera=wide();
+      az-=(next[0]-prev[0])*.006;
+      elv=Math.max(-.68,Math.min(1.52,elv+(next[1]-prev[1])*.0045));
+      draw();
+    }
+    fingers.set(event.pointerId,next);
+  });
+  for(const name of ['pointerup','pointercancel','lostpointercapture']) {
+    stage.addEventListener(name,event=>fingers.delete(event.pointerId));
+  }
+  stage.addEventListener('wheel',event=>{
+    if(!usable(event))return;
+    event.preventDefault();
+    const p=mapPoint(event);
+    cameraGesture(Math.exp(Math.sign(event.deltaY)*.10),p,p);
+  },{passive:false});
+  stage.addEventListener('contextmenu',event=>{if(usable(event))event.preventDefault()});
+  const clearTouches=()=>fingers.clear();
+  if(portrait.addEventListener)portrait.addEventListener('change',clearTouches);
+  else portrait.addListener(clearTouches);
+  window.addEventListener('blur',clearTouches);
+
+  for(const id of ['in','out','reset']) {
+    el(id).addEventListener('click',event=>{
+      keepWideCamera=wide() && id!=='reset';
+      if(!flat())return;
+      event.stopImmediatePropagation();
+      if(id==='reset'){scale=1;offsetX=0;offsetY=0;renderFlat();return}
+      const centre=[stage.clientWidth/2,stage.clientHeight/2];
+      flatGesture(id==='in'?.82:1.22,centre,centre);
+    },true);
+  }
+  function updateButton() {
+    toggle.textContent=wide()?'完整页面':'横屏总览';
+    toggle.setAttribute('aria-label',wide()?'打开完整页面':'打开横屏三维总览');
+  }
+  function changeLayout(enable) {
+    keepWideCamera=false;
+    fingers.clear(); scale=1;offsetX=0;offsetY=0;pedRoot.style.transform='';
+    root.classList.toggle('wide-map',enable);
+    updateButton();
+    if(enable)enterOverview();
+    else if(isOverview())frameFlow();
+    window.scrollTo(0,0);
+  }
+  toggle.addEventListener('click',()=>changeLayout(!wide()));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && wide())changeLayout(false)});
+  updateButton();
+})();
+
 </script></html>
 
